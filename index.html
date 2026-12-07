@@ -12,6 +12,19 @@
 <script>
 Cesium.Ion.defaultAccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6IlpQQVVnZmRsN3NMeXdzTzAiLCJqdGkiOiJlMTdhZmI0Yy0wNTRlLTRmYjYtODI2ZS0zNWRjZTBmMDdmMDQiLCJpZCI6NTU5NzQzLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoidW5kZWZpbmVkX2RlZmF1bHQiLCJpYXQiOjE3OTYwMjc1MjN9.AQzU9QV1-hRok4l2KM3lz9X8ENCjCR-t06Y65LECFNQ";
 const viewer = new Cesium.Viewer("cesiumContainer");
+(async () => {
+  const dataSource = await Cesium.GeoJsonDataSource.load(
+    "https://raw.githubusercontent.com/khaledelsarag64-bit/dalengat-3d/main/dalengat_final.geojson"
+  );
+  viewer.dataSources.add(dataSource);
+  dataSource.entities.values.forEach((entity) => {
+    if (entity.polygon) {
+      entity.polygon.extrudedHeight = 10;
+      entity.polygon.material = Cesium.Color.LIGHTGRAY.withAlpha(0.9);
+      entity.polygon.outline = false;
+    }
+  });
+})();
 viewer.camera.flyTo({destination: Cesium.Cartesian3.fromDegrees(30.534167, 30.828056, 800)});
 </script>
 </body>
