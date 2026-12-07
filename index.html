@@ -19,8 +19,8 @@ const viewer = new Cesium.Viewer("cesiumContainer");
   viewer.dataSources.add(dataSource);
   dataSource.entities.values.forEach((entity) => {
     if (entity.polygon) {
-      entity.polygon.extrudedHeight = 10;
-      entity.polygon.material = Cesium.Color.LIGHTGRAY.withAlpha(0.9);
+      entity.polygon.extrudedHeight = 30;
+      entity.polygon.material = Cesium.Color.ORANGE;
       entity.polygon.outline = false;
     }
   });
