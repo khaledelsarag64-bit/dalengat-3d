@@ -17,6 +17,7 @@ const viewer = new Cesium.Viewer("cesiumContainer");
     "https://raw.githubusercontent.com/khaledelsarag64-bit/dalengat-3d/main/dalengat_final.geojson"
   );
   viewer.dataSources.add(dataSource);
+  viewer.zoomTo(dataSource);
   dataSource.entities.values.forEach((entity) => {
     if (entity.polygon) {
       entity.polygon.extrudedHeight = 30;
