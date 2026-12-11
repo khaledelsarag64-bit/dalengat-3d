@@ -14,7 +14,7 @@ Cesium.Ion.defaultAccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZS
 const viewer = new Cesium.Viewer("cesiumContainer");
 (async () => {
   const dataSource = await Cesium.GeoJsonDataSource.load(
-    "https://raw.githubusercontent.com/khaledelsarag64-bit/dalengat-3d/main/dalengat_final.geojson"
+    "https://raw.githubusercontent.com/khaledelsarag64-bit/dalengat-3d/main/dalengat_buildings.geojson"
   );
   viewer.dataSources.add(dataSource);
   viewer.zoomTo(dataSource);
